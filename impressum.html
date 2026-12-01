@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Impressum · Denise Tirrel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A2342'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%23F4F7FB'%3ED%3Ctspan fill='%23F6A15E'%3ET%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{--bg:#06182F;--ink:#F4F7FB;--muted:#A9B8CC;--dim:#7489A6;--stroke:rgba(255,255,255,.09);--glass:rgba(255,255,255,.045);--lav:#8DBEF2;--peach:#F6A15E}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Geist,Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -180px,rgba(26,100,184,.30),transparent 70%),radial-gradient(600px circle at 90% 10%,rgba(246,161,94,.06),transparent 60%)}
+  .wrap{max-width:780px;margin:0 auto;padding:0 24px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:26px 0}
+  header a.back{color:var(--muted);text-decoration:none;font-size:14px}
+  header a.back:hover{color:var(--ink)}
+  .lang{display:flex;gap:4px;border:1px solid var(--stroke);border-radius:999px;padding:3px}
+  .lang button{background:none;border:0;color:var(--muted);font:600 12px/1 "Geist Mono",monospace;padding:7px 11px;border-radius:999px;cursor:pointer}
+  .lang button.on{background:#F4F7FB;color:#0A2342}
+  .card{background:var(--glass);border:1px solid var(--stroke);border-radius:22px;padding:36px clamp(20px,5vw,44px);margin:10px 0 40px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  h1{font-size:clamp(30px,5vw,42px);letter-spacing:-.02em;margin:0 0 6px;line-height:1.1}
+  h1 span{background:linear-gradient(95deg,#F6A15E,#F8BC86);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:19px;margin:30px 0 6px;letter-spacing:-.01em}
+  p,li{color:var(--muted);margin:6px 0}
+  strong{color:var(--ink);font-weight:600}
+  a{color:var(--lav)}
+  .stand{font:500 12.5px/1.4 "Geist Mono",monospace;color:var(--dim);margin-bottom:8px}
+  footer{color:var(--dim);font-size:13.5px;padding:0 0 50px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="index.html"><span data-l="de">← Zur Startseite</span><span data-l="en" hidden>← Back to homepage</span></a>
+  <div class="lang" role="group" aria-label="Sprache / Language">
+    <button data-lang="de" class="on" aria-pressed="true">DE</button>
+    <button data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+<main class="card">
+
+<div data-l="de">
+  <h1><span>Impressum</span></h1>
+  <p class="stand">Angaben gemäß § 5 DDG und § 18 Abs. 1 MStV</p>
+  <h2>Anbieterin</h2>
+  <p><strong>Denise Tirrel</strong><br>Heinrich-Helbing-Str. 12<br>22177 Hamburg<br>Deutschland</p>
+  <h2>Kontakt</h2>
+  <p>E-Mail: <a href="mailto:denise.tirrel@gmx.de">denise.tirrel@gmx.de</a></p>
+  <h2>Zweck dieser Website</h2>
+  <p>Diese Website ist mein persönliches Portfolio als Data Analyst. Sie stellt meine Projekte vor und begleitet meine Bewerbungen. Ich biete hier keine Waren oder Dienstleistungen an.</p>
+</div>
+<div data-l="en" hidden>
+  <h1><span>Legal notice</span></h1>
+  <p class="stand">Information pursuant to § 5 DDG and § 18 (1) MStV (German law)</p>
+  <h2>Provider</h2>
+  <p><strong>Denise Tirrel</strong><br>Heinrich-Helbing-Str. 12<br>22177 Hamburg<br>Germany</p>
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:denise.tirrel@gmx.de">denise.tirrel@gmx.de</a></p>
+  <h2>Purpose of this website</h2>
+  <p>This website is my personal portfolio as a data analyst. It presents my projects and accompanies my job applications. I do not offer any goods or services here.</p>
+</div>
+</main>
+<footer>© 2026 Denise Tirrel · <a href="impressum.html"><span data-l="de">Impressum</span><span data-l="en" hidden>Legal notice</span></a> · <a href="datenschutz.html"><span data-l="de">Datenschutz</span><span data-l="en" hidden>Privacy</span></a></footer>
+</div>
+<script>
+  function setLang(l){
+    document.querySelectorAll('[data-l]').forEach(e => e.hidden = e.dataset.l !== l);
+    document.querySelectorAll('.lang button').forEach(b => {const on = b.dataset.lang === l; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);});
+    document.documentElement.lang = l;
+    try { localStorage.setItem('lang', l); } catch(e) {}
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  let saved = null; try { saved = localStorage.getItem('lang'); } catch(e) {}
+  setLang(saved || ((navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en'));
+</script>
+</body>
+</html>
